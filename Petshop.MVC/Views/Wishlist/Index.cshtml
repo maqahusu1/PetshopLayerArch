@@ -1,0 +1,75 @@
+﻿@model WishlistViewModel
+
+
+
+<section id="wishlist" class="py-5 my-5">
+    <div  class="container">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col" class="card-title text-uppercase">Product</th>
+                    <th scope="col" class="card-title text-uppercase">Unit Price</th>
+                    <th scope="col" class="card-title text-uppercase">Stock Status</th>
+                    <th scope="col" class="card-title text-uppercase"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+
+
+                        <td class="py-4">
+                            <div class="cart-info d-flex flex-wrap align-items-center ">
+                                <div class="col-lg-3">
+                                    <div class="card-image">
+                                        <img src="images/@item.ImageName" alt="cloth" class="img-fluid">
+                                    </div>
+                                </div>
+                                <div class="col-lg-9">
+                                    <div class="card-detail ps-3">
+                                        <h5 class="card-title">
+                                            <a href="#" class="text-decoration-none">@item.ProductName</a>
+                                        </h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td id="wishlistPrice" class="py-4 align-middle">
+                            <div class="total-price">
+                                <span class="secondary-font fw-medium">$@item.Price</span>
+                            </div>
+                        </td>
+                        <td class="py-4 align-middle">
+                            <div class="total-price">
+                                <span class="secondary-font fw-medium">In Stoke</span>
+                            </div>
+                        </td>
+                        <td class="py-4 align-middle">
+                            <div class="d-flex align-items-center">
+                                <div class="me-4">
+                                    <a onclick="addToBasket(@item.ProductId)" class="btn btn-dark p-3 text-uppercase fs-6 btn-rounded-none w-100">
+                                        Add to
+                                        cart
+                                    </a>
+                                </div>
+                                <div class="cart-remove">
+                                    <a onclick="removeFromWishlist(@item.ProductId,this)">
+                                        <svg width="24" height="24">
+                                            <use  xlink:href="#trash"></use>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </td>
+
+
+
+                    </tr>
+                }
+                
+               
+            </tbody>
+        </table>
+    </div>
+</section>
